@@ -9,7 +9,7 @@ jobs:
   build-and-release:
     strategy:
       matrix:
-        phpVersion: [ "5.6", "7.1", "7.2", "7.4", "8.0", "8.1", "8.2", "8.3", "8.4" ]
+        phpVersion: [ "5.6", "7.1", "7.2", "7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5" ]
         include:
           - phpVersion: '5.6'
             extRedisSrc: 'https://pecl.php.net/get/redis-4.3.0.tgz'
@@ -62,6 +62,12 @@ jobs:
             installExtMbString: ''
             supportArch: 'linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,linux/s390x'
           - phpVersion: '8.4'
+            extRedisSrc: 'redis'
+            installExtMbString: ''
+            gdOpt: '--with-freetype=/usr/lib/ --with-jpeg=/usr/lib/ --with-xpm --with-webp'
+            installExtMysql: ''
+            supportArch: 'linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,linux/s390x'
+          - phpVersion: '8.5'
             extRedisSrc: 'redis'
             installExtMbString: ''
             gdOpt: '--with-freetype=/usr/lib/ --with-jpeg=/usr/lib/ --with-xpm --with-webp'
